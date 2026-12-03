@@ -12,7 +12,7 @@ KEY = st.secrets["SUPABASE_KEY"]
 ADMIN_PW = st.secrets["ADMIN_PASSWORD"]
 
 H = {"apikey": KEY, "Authorization": f"Bearer {KEY}", "Content-Type": "application/json", "Prefer": "return=representation"}
-COPYRIGHT = "© 2026 StationeryPro SA by Sbusiso Malambe. Born from TavernPro SA."
+COPYRIGHT = "© 2026 StationeryPro SA by Sbusiso Malambe."
 PAY_INFO = "Pay to: StationeryPro SA | WhatsApp: 0761156354 | Pay R199 to get Token."
 
 def hash_pin(p):
@@ -51,7 +51,6 @@ def make_slip(shop, staff, items, total, cash, change):
     lines.append("=" * 32)
     lines.append(str(shop))
     lines.append("STATIONERYPRO SA - TILL SLIP")
-    lines.append("Born from TavernPro SA")
     lines.append("=" * 32)
     lines.append("Date: " + datetime.now().strftime("%d/%m/%Y %H:%M"))
     lines.append("Served by: " + str(staff))
@@ -131,7 +130,7 @@ def live_scanner(key):
 st.set_page_config(page_title="StationeryPro", page_icon="📚")
 st.title("📚 StationeryPro SA - MADE FOR STATIONERY SHOPS")
 st.caption(COPYRIGHT)
-st.info("Born from TavernPro SA - Same engine, new shop. We never forget where we came from.")
+st.info("Made for Stationery Shops in SA - Stock, Staff, Sales & Slips.")
 
 if "user" not in st.session_state:
     st.session_state.user = None
@@ -253,7 +252,7 @@ if menu == "Staff Login":
                 st.rerun()
 
 if menu == "Admin Login":
-    st.header("👑 Admin - Boss of ALL Shops - From TavernPro")
+    st.header("👑 Admin - Boss of ALL Shops")
     pw = st.text_input("Admin Password", type="password")
     if st.button("Admin Login"):
         if pw == ADMIN_PW:
